@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import Image from "next/image";
 import { formatPrice } from "@/lib/format";
 import type { ProductCard as ProductCardData } from "@/convex/catalog";

@@ -3,6 +3,11 @@ import { fetchQuery } from "convex/nextjs";
 import { api } from "@/convex/_generated/api";
 import { ProductCard } from "@/components/shop/product-card";
 
+// Cached and served statically; re-rendered at most every 5 minutes, or right
+// away when an admin edit calls revalidateStorefront().
+export const dynamic = "force-static";
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Shop",
   description: "Small-batch, plant-led skincare and body care from Amara.",

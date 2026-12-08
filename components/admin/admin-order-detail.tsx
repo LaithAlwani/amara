@@ -2,7 +2,7 @@
 
 import { errorMessage } from "@/lib/error-message";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useQuery, useMutation } from "convex/react";
 import { ArrowLeft, SpinnerGap } from "@phosphor-icons/react";
 import { toast } from "sonner";

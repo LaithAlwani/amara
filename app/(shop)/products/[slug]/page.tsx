@@ -6,6 +6,11 @@ import { ProductGallery } from "@/components/shop/product-gallery";
 import { ProductPurchasePanel } from "@/components/shop/product-purchase-panel";
 import { WishlistButton } from "@/components/shop/wishlist-button";
 
+// Cached and served statically; re-rendered at most every 5 minutes, or right
+// away when an admin edit calls revalidateStorefront().
+export const dynamic = "force-static";
+export const revalidate = 300;
+
 type Params = { slug: string };
 
 export async function generateMetadata({

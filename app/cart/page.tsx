@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { Handbag } from "@phosphor-icons/react";
 import { useCart } from "@/components/providers/cart-context";
 import { CartLineItems } from "@/components/cart/cart-line-items";

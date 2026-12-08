@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import Image from "next/image";
 import { fetchQuery } from "convex/nextjs";
 import { api } from "@/convex/_generated/api";
+
+// Cached and served statically; re-rendered at most every 5 minutes, or right
+// away when an admin edit calls revalidateStorefront().
+export const dynamic = "force-static";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Collections",

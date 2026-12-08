@@ -1,9 +1,9 @@
 "use client";
 
 import { errorMessage } from "@/lib/error-message";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useRouter } from "next/navigation";
-import { useMutation } from "convex/react";
+import { useStorefrontMutation } from "@/lib/use-storefront-mutation";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -14,7 +14,7 @@ import {
 
 export function CollectionCreate() {
   const router = useRouter();
-  const createCollection = useMutation(api.adminCollections.createCollection);
+  const createCollection = useStorefrontMutation(api.adminCollections.createCollection);
 
   async function onSubmit(values: CollectionFormValues) {
     try {

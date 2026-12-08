@@ -2,10 +2,11 @@
 
 import { errorMessage } from "@/lib/error-message";
 import { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation } from "convex/react";
+import { useStorefrontMutation } from "@/lib/use-storefront-mutation";
 import { ArrowLeft, SpinnerGap, Trash, UploadSimple } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -25,10 +26,10 @@ export function AdminCollectionDetail({
   const data = useQuery(api.adminCollections.getCollection, {
     collectionId: id,
   });
-  const updateCollection = useMutation(api.adminCollections.updateCollection);
-  const deleteCollection = useMutation(api.adminCollections.deleteCollection);
+  const updateCollection = useStorefrontMutation(api.adminCollections.updateCollection);
+  const deleteCollection = useStorefrontMutation(api.adminCollections.deleteCollection);
   const generateUploadUrl = useMutation(api.adminCatalog.generateUploadUrl);
-  const setCollectionImage = useMutation(api.adminCollections.setCollectionImage);
+  const setCollectionImage = useStorefrontMutation(api.adminCollections.setCollectionImage);
   const fileInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const router = useRouter();

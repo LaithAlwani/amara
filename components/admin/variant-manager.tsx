@@ -2,7 +2,7 @@
 
 import { errorMessage } from "@/lib/error-message";
 import { useState } from "react";
-import { useMutation } from "convex/react";
+import { useStorefrontMutation } from "@/lib/use-storefront-mutation";
 import { Trash, Warning } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -268,9 +268,9 @@ export function VariantManager({
   productId: Id<"products">;
   variants: Doc<"productVariants">[];
 }) {
-  const createVariant = useMutation(api.adminCatalog.createVariant);
-  const updateVariant = useMutation(api.adminCatalog.updateVariant);
-  const deleteVariant = useMutation(api.adminCatalog.deleteVariant);
+  const createVariant = useStorefrontMutation(api.adminCatalog.createVariant);
+  const updateVariant = useStorefrontMutation(api.adminCatalog.updateVariant);
+  const deleteVariant = useStorefrontMutation(api.adminCatalog.deleteVariant);
 
   return (
     <div className="space-y-4">

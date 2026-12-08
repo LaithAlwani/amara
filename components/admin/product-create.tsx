@@ -1,9 +1,9 @@
 "use client";
 
 import { errorMessage } from "@/lib/error-message";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useRouter } from "next/navigation";
-import { useMutation } from "convex/react";
+import { useStorefrontMutation } from "@/lib/use-storefront-mutation";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -11,7 +11,7 @@ import { ProductForm, type ProductFormValues } from "./product-form";
 
 export function ProductCreate() {
   const router = useRouter();
-  const createProduct = useMutation(api.adminCatalog.createProduct);
+  const createProduct = useStorefrontMutation(api.adminCatalog.createProduct);
 
   async function onSubmit(values: ProductFormValues) {
     try {

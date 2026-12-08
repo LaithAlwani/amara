@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useQuery } from "convex/react";
 import { CheckCircle, SpinnerGap, Warning } from "@phosphor-icons/react";
 import { api } from "@/convex/_generated/api";

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Minus, Plus, X } from "@phosphor-icons/react";
 import { useCart } from "@/components/providers/cart-context";

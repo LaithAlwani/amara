@@ -5,6 +5,7 @@ import { fieldClass } from "@/lib/utils";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { useQuery, useMutation } from "convex/react";
+import { useStorefrontMutation } from "@/lib/use-storefront-mutation";
 import { SpinnerGap, Trash, UploadSimple } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -48,7 +49,7 @@ function Editor({
   initial: Content;
   heroImageUrl: string | null;
 }) {
-  const save = useMutation(api.content.updateSiteContent);
+  const save = useStorefrontMutation(api.content.updateSiteContent);
   const [f, setF] = useState<Content>(initial);
   const [busy, setBusy] = useState(false);
   const set = (k: keyof Content, v: string) =>
@@ -156,7 +157,7 @@ function Editor({
 
 function HeroImageUploader({ url }: { url: string | null }) {
   const generateUploadUrl = useMutation(api.adminCatalog.generateUploadUrl);
-  const setHeroImage = useMutation(api.content.setHeroImage);
+  const setHeroImage = useStorefrontMutation(api.content.setHeroImage);
   const fileInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
 

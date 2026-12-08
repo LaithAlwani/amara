@@ -4,6 +4,7 @@ import { errorMessage } from "@/lib/error-message";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { useMutation } from "convex/react";
+import { useStorefrontMutation } from "@/lib/use-storefront-mutation";
 import { ArrowLeft, ArrowRight, Star, Trash, UploadSimple } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -20,7 +21,7 @@ export function ProductImages({
   images: ProductImage[];
 }) {
   const generateUploadUrl = useMutation(api.adminCatalog.generateUploadUrl);
-  const setProductImages = useMutation(api.adminCatalog.setProductImages);
+  const setProductImages = useStorefrontMutation(api.adminCatalog.setProductImages);
   const fileInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
 

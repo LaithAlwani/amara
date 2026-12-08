@@ -1,10 +1,15 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import Image from "next/image";
 import { Leaf, Truck, Storefront } from "@phosphor-icons/react/dist/ssr";
 import { fetchQuery } from "convex/nextjs";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/shop/product-card";
+
+// Cached and served statically; re-rendered at most every 5 minutes, or right
+// away when an admin edit calls revalidateStorefront().
+export const dynamic = "force-static";
+export const revalidate = 300;
 
 export default async function Home() {
   const [bestSellers, collections, content] = await Promise.all([

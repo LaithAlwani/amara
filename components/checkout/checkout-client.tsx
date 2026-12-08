@@ -2,7 +2,7 @@
 
 import { errorMessage } from "@/lib/error-message";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useAction, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useUser } from "@clerk/nextjs";
 import { Truck, Storefront, SpinnerGap, Warning, X } from "@phosphor-icons/react";

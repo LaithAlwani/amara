@@ -4,7 +4,8 @@ import { errorMessage } from "@/lib/error-message";
 import { fieldClass } from "@/lib/utils";
 import { useState } from "react";
 import Image from "next/image";
-import { useQuery, useMutation } from "convex/react";
+import { useQuery } from "convex/react";
+import { useStorefrontMutation } from "@/lib/use-storefront-mutation";
 import { ArrowUp, ArrowDown, Trash, Plus } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -26,9 +27,9 @@ export function CollectionMembers({
   members: Member[];
 }) {
   const allProducts = useQuery(api.adminCatalog.listProducts, {});
-  const addProduct = useMutation(api.adminCollections.addProduct);
-  const removeProduct = useMutation(api.adminCollections.removeProduct);
-  const reorderProducts = useMutation(api.adminCollections.reorderProducts);
+  const addProduct = useStorefrontMutation(api.adminCollections.addProduct);
+  const removeProduct = useStorefrontMutation(api.adminCollections.removeProduct);
+  const reorderProducts = useStorefrontMutation(api.adminCollections.reorderProducts);
   const [picker, setPicker] = useState("");
   const [busy, setBusy] = useState(false);
 

@@ -1,8 +1,9 @@
 "use client";
 
 import { errorMessage } from "@/lib/error-message";
-import Link from "next/link";
-import { useQuery, useMutation } from "convex/react";
+import Link from "@/components/ui/link";
+import { useQuery } from "convex/react";
+import { useStorefrontMutation } from "@/lib/use-storefront-mutation";
 import { ArrowLeft, SpinnerGap } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
@@ -16,7 +17,7 @@ import { VariantManager } from "./variant-manager";
 export function AdminProductDetail({ productId }: { productId: string }) {
   const id = productId as Id<"products">;
   const data = useQuery(api.adminCatalog.getProduct, { productId: id });
-  const updateProduct = useMutation(api.adminCatalog.updateProduct);
+  const updateProduct = useStorefrontMutation(api.adminCatalog.updateProduct);
 
   if (data === undefined) {
     return (
